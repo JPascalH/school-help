@@ -1,5 +1,5 @@
 {
-  "name": "schul-helfer-1c",
+  "name": "schul-helfer",
   "version": "1.0.0",
   "private": true,
   "main": "main.js",
@@ -13,19 +13,14 @@
   },
   "build": {
     "appId": "de.schulhelfer.app",
-    "productName": "Schul-Helfer 1C",
+    "productName": "Schul-Helfer",
     "files": [
       "main.js",
       "Schul-Helfer.html",
       "package.json"
     ],
     "win": {
-      "target": [
-        {
-          "target": "portable",
-          "arch": ["x64"]
-        }
-      ]
+      "target": "portable"
     }
   }
 }
