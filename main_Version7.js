@@ -1,37 +1,31 @@
-const { app, BrowserWindow } = require("electron");
-const path = require("node:path");
-
-function createWindow() {
-  const window = new BrowserWindow({
-    width: 1100,
-    height: 800,
-    minWidth: 720,
-    minHeight: 600,
-    title: "Schul-Helfer 1C",
-    autoHideMenuBar: true,
-    webPreferences: {
-      preload: undefined,
-      nodeIntegration: false,
-      contextIsolation: true,
-      sandbox: true
+{
+  "name": "schul-helfer-1c",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main_Version7.js",
+  "scripts": {
+    "start": "electron .",
+    "build:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "de.schulhelfer.app",
+    "productName": "Schul-Helfer 1C",
+    "files": [
+      "main_Version7.js",
+      "Schul-Helfer_Version7.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
     }
-  });
-
-  window.loadFile(path.join(__dirname, "Schul-Helfer_Version7.html"));
-}
-
-app.whenReady().then(() => {
-  createWindow();
-
-  app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
-    }
-  });
-});
-
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") {
-    app.quit();
   }
-});
+}
