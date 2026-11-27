@@ -17,7 +17,7 @@ function createWindow() {
     }
   });
 
-  window.loadFile(path.join(__dirname, "Schul-Helfer.html"));
+  window.loadFile(path.join(__dirname, "Schul-Helfer_Version7.html"));
 }
 
 app.whenReady().then(() => {
