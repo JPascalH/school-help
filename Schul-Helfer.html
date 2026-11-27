@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6256d9">
+  <title>Schul-Helfer 1C</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --main: #6256d9;
+      --main-dark: #4f42c5;
+      --accent: #8d63df;
+      --bg: #f3f5ff;
+      --card: #ffffff;
+      --text: #25263b;
+      --muted: #696b83;
+      --line: #e2e4f0;
+      --danger: #c93756;
+      --success: #187653;
+      --shadow: 0 12px 35px rgba(67, 62, 140, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 90% 5%, #dedbff 0, transparent 28rem),
+        linear-gradient(135deg, #f3f5ff, #fafaff);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --bg: #171827;
+      --card: #242638;
+      --text: #f5f6ff;
+      --muted: #c1c2d2;
+      --line: #3c3e57;
+      --shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
+      background:
+        radial-gradient(circle at 90% 5%, #39315f 0, transparent 28rem),
+        linear-gradient(135deg, #171827, #202033);
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [contenteditable="true"]:focus-visible {
+      outline: 3px solid #a69fff;
+      outline-offset: 2px;
+    }
+
+    .app {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 38px);
+    }
+
+    h2 {
+      margin: 0 0 15px;
+      font-size: 21px;
+    }
+
+    .subtitle,
+    .muted {
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+    }
+
+    .clock-box {
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .clock {
+      font-size: 27px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .profile-button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 5px 13px 5px 5px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e9e6ff;
+    }
+
+    .card {
+      margin-top: 16px;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 17px;
+    }
+
+    .nav button,
+    .button {
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 11px;
+      font-weight: 700;
+    }
+
+    .nav button {
+      background: var(--card);
+      color: var(--muted);
+      box-shadow: 0 5px 14px rgba(50, 48, 100, 0.07);
+    }
+
+    .nav button.active,
+    .button.primary {
+      background: var(--main);
+      color: #fff;
+    }
+
+    .button.primary:hover,
+    .nav button.active:hover {
+      background: var(--main-dark);
+    }
+
+    .button.secondary {
+      background: #686a80;
+      color: #fff;
+    }
+
+    .button.danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .button.success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .back-row {
+      margin-top: 12px;
+    }
+
+    .back-row button {
+      min-height: 38px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .task-form {
+      display: grid;
+      grid-template-columns: 1fr 2fr 160px 135px auto;
+      gap: 8px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    input[type="file"] {
+      min-height: 40px;
+      padding: 7px;
+    }
+
+    .task-list {
+      margin: 15px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 9px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .task.done .task-name {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .task.overdue {
+      border-left: 5px solid var(--danger);
+    }
+
+    .task-subject {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .task-actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 7px;
+    }
+
+    .task-actions .button {
+      min-height: 38px;
+      padding: 7px 10px;
+    }
+
+    .empty {
+      padding: 23px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 740px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      min-width: 95px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    th {
+      background: var(--main);
+      color: #fff;
+    }
+
+    td[contenteditable="true"] {
+      background: var(--card);
+    }
+
+    .action-row,
+    .timer-buttons,
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .timer-card {
+      text-align: center;
+    }
+
+    .timer {
+      margin: 15px 0;
+      font-size: clamp(48px, 10vw, 76px);
+      font-weight: 850;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 9px;
+      margin: 14px 0;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--main), var(--accent));
+      transition: width 1s linear;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      margin-top: 0;
+      padding: 15px 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--main);
+      font-size: 24px;
+      overflow-wrap: anywhere;
+    }
+
+    .motivation {
+      min-height: 48px;
+      color: var(--main);
+      font-weight: 800;
+    }
+
+    .welcome-overlay {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: linear-gradient(140deg, #6054d6, #9667d9);
+    }
+
+    .welcome-card {
+      width: min(460px, 100%);
+      padding: 27px;
+      border-radius: 25px;
+      background: var(--card);
+      box-shadow: 0 25px 80px rgba(23, 16, 68, 0.35);
+      text-align: center;
+      animation: welcome-in 650ms cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .welcome-card h2 {
+      margin: 14px 0 8px;
+      font-size: 27px;
+    }
+
+    .welcome-avatar {
+      width: 105px;
+      height: 105px;
+      border: 5px solid #ece9ff;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e9e6ff;
+    }
+
+    .setup-form {
+      text-align: left;
+    }
+
+    .setup-form label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 700;
+    }
+
+    .welcome-card .button {
+      width: 100%;
+      margin-top: 9px;
+    }
+
+    @keyframes welcome-in {
+      from { opacity: 0; transform: translateY(22px) scale(.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 800px) {
+      .task-form {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .timer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app { padding: 13px; }
+      header { align-items: flex-start; }
+      .clock-box { min-width: auto; text-align: left; }
+      .task-form { grid-template-columns: 1fr; }
+      .task { align-items: flex-start; flex-direction: column; }
+      .task-actions { align-self: flex-end; }
+      .nav { display: grid; grid-template-columns: 1fr 1fr; }
+      .welcome-card { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .app { width: 100%; padding: 0; }
+      header, .nav, .back-row, .action-row, .toolbar, .task-actions,
+      .welcome-overlay, .no-print { display: none !important; }
+      .page { display: none !important; }
+      .page.active { display: block !important; }
+      .card { border: 1px solid #999; box-shadow: none; }
+      body.print-schedule #tasks,
+      body.print-schedule #focus,
+      body.print-schedule #stats { display: none !important; }
+      body.print-tasks #schedule,
+      body.print-tasks #focus,
+      body.print-tasks #stats { display: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>📚 Schul-Helfer 1C</h1>
+        <p class="subtitle">Alles für einen guten Schultag</p>
+      </div>
+
+      <div class="clock-box" aria-label="Uhrzeit und Datum">
+        <div class="clock" id="liveClock">--:--:--</div>
+        <div class="date" id="liveDate">Datum wird geladen</div>
+      </div>
+
+      <button class="profile-button" id="openProfile" type="button" aria-label="Profil öffnen">
+        <img class="avatar" id="headerAvatar" alt="">
+        <strong id="headerName">Profil</strong>
+      </button>
+    </header>
+
+    <nav class="nav" aria-label="Hauptmenü">
+      <button class="active" data-page="tasks" type="button">📝 Aufgaben</button>
+      <button data-page="schedule" type="button">🗓️ Stundenplan</button>
+      <button data-page="focus" type="button">⏱️ Timer</button>
+      <button data-page="stats" type="button">📊 Übersicht</button>
+    </nav>
+
+    <div class="back-row">
+      <button id="backButton" type="button" hidden>← Zurück</button>
+    </div>
+
+    <section class="page active" id="tasks">
+      <div class="card">
+        <h2>Hausaufgaben</h2>
+
+        <form class="task-form" id="taskForm">
+          <input id="subjectInput" type="text" maxlength="30" placeholder="Fach, z. B. Mathe" aria-label="Fach">
+          <input id="taskInput" type="text" maxlength="160" placeholder="Was musst du machen?" aria-label="Aufgabe" required>
+          <input id="dueInput" type="date" aria-label="Abgabedatum">
+          <select id="subjectColor" aria-label="Farbe des Fachs">
+            <option value="#6256d9">Violett</option>
+            <option value="#2366c2">Blau</option>
+            <option value="#a84f00">Orange</option>
+            <option value="#187653">Grün</option>
+            <option value="#c93756">Rot</option>
+          </select>
+          <button class="button primary" type="submit">+ Hinzufügen</button>
+        </form>
+
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+    </section>
+
+    <section class="page" id="schedule">
+      <div class="card">
+        <h2>Mein Stundenplan</h2>
+        <p class="subtitle" id="nextLesson">Die nächste Stunde wird berechnet.</p>
+
+        <div class="table-wrap">
+          <table aria-label="Stundenplan">
+            <thead>
+              <tr>
+                <th>Stunde</th>
+                <th>Montag</th>
+                <th>Dienstag</th>
+                <th>Mittwoch</th>
+                <th>Donnerstag</th>
+                <th>Freitag</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+
+        <div class="action-row no-print">
+          <button class="button success" id="exportSchedule" type="button">⬇ Stundenplan teilen</button>
+          <button class="button secondary" id="importButton" type="button">⬆ Datei öffnen</button>
+          <input class="hidden" id="importFile" type="file" accept=".json,application/json" aria-label="Stundenplan-Datei auswählen">
+          <button class="button" id="printSchedule" type="button">🖨️ Stundenplan drucken</button>
+        </div>
+
+        <p class="subtitle">Änderungen werden auf diesem Gerät gespeichert. Zum Teilen wird eine Datei erstellt.</p>
+      </div>
+    </section>
+
+    <section class="page" id="focus">
+      <div class="timer-grid">
+        <div class="card timer-card">
+          <h2>🍅 Lern-Timer</h2>
+          <p class="subtitle" id="modeText">Lernphase</p>
+          <div class="timer" id="pomodoroDisplay" aria-live="polite">25:00</div>
+          <div class="progress-track" aria-label="Verbleibender Lern-Timer">
+            <div class="progress-bar" id="pomodoroProgress"></div>
+          </div>
+          <div class="timer-buttons">
+            <button class="button primary" id="pomodoroButton" type="button">Start</button>
+            <button class="button secondary" id="pomodoroReset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="card timer-card">
+          <h2>⏱️ Stoppuhr</h2>
+          <p class="subtitle">Zum Beispiel für eine kurze Pause</p>
+          <div class="timer" id="stopwatchDisplay" aria-live="polite">00:00</div>
+          <div class="timer-buttons">
+            <button class="button primary" id="stopwatchButton" type="button">Start</button>
+            <button class="button secondary" id="stopwatchReset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="card timer-card">
+          <h2>💡 Motivation</h2>
+          <p class="motivation" id="motivationText">Du schaffst das – Schritt für Schritt!</p>
+          <button class="button" id="newMotivation" type="button">Neue Nachricht</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="stats">
+      <div class="stats">
+        <div class="card stat"><strong id="openCount">0</strong>offene Aufgaben</div>
+        <div class="card stat"><strong id="doneCount">0</strong>erledigt</div>
+        <div class="card stat"><strong id="learnedMinutes">0</strong>gelernt in Minuten</div>
+        <div class="card stat">
+          <strong id="storageInfo">Prüfung …</strong>
+          Browser-Speicher dieser App
+        </div>
+      </div>
+
+      <div class="card toolbar">
+        <button class="button" id="themeButton" type="button">🌙 Dunkelmodus</button>
+        <button class="button secondary" id="printTasks" type="button">🖨️ Aufgaben drucken</button>
+      </div>
+
+      <p class="subtitle">
+        Die Speicheranzeige betrifft nur den Browser-Speicher dieser App. Sie zeigt nicht den ganzen Computer-Arbeitsspeicher oder freien Festplattenspeicher.
+      </p>
+    </section>
+  </main>
+
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <section class="welcome-card" aria-live="polite">
+      <div id="setupPanel" class="hidden">
+        <h2>Dein Profil einrichten ✨</h2>
+        <p class="muted">Dein Profil bleibt auf diesem Gerät. Ein Bild ist freiwillig.</p>
+        <form class="setup-form" id="profileForm">
+          <label for="nameInput">Dein Name</label>
+          <input id="nameInput" type="text" maxlength="30" autocomplete="name" required>
+
+          <label for="photoInput">Profilbild</label>
+          <input id="photoInput" type="file" accept="image/*">
+
+          <button class="button primary" type="submit">Profil speichern</button>
+        </form>
+      </div>
+
+      <div id="welcomePanel">
+        <img class="welcome-avatar" id="welcomeAvatar" alt="">
+        <h2 id="welcomeTitle">Willkommen!</h2>
+        <p class="muted">Schön, dass du da bist.</p>
+        <button class="button primary" id="enterButton" type="button">Los geht’s! 🚀</button>
+        <button class="button secondary" id="editProfile" type="button">Name oder Bild ändern</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+    const STORAGE_KEYS = {
+      profile: "schoolHelper.profile.v1",
+      tasks: "schoolHelper.tasks.v1",
+      schedule: "schoolHelper.schedule.v1",
+      theme: "schoolHelper.theme.v1",
+      learned: "schoolHelper.learned.v1"
+    };
+
+    const DEFAULT_AVATAR = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#e7e4ff"/><text x="50" y="68" text-anchor="middle" font-size="54">🙂</text></svg>'
+    );
+
+    const DEFAULT_SCHEDULE = [
+      ["1.", "Deutsch", "Mathe", "Englisch", "Sport", "Bio"],
+      ["2.", "Mathe", "Deutsch", "Mathe", "Deutsch", "Geo"],
+      ["3.", "Englisch", "Sport", "Geschichte", "Englisch", "Kunst"]
+    ];
+
+    function loadValue(key, fallback) {
+      try {
+        const saved = localStorage.getItem(key);
+        return saved === null ? fallback : JSON.parse(saved);
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveValue(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        alert("Der Browser-Speicher ist voll oder nicht verfügbar. Verwende bitte ein kleineres Profilbild.");
+        return false;
+      }
+    }
+
+    let profile = loadValue(STORAGE_KEYS.profile, null);
+    let tasks = loadValue(STORAGE_KEYS.tasks, []);
+    let schedule = loadValue(STORAGE_KEYS.schedule, DEFAULT_SCHEDULE);
+    let learnedMinutes = loadValue(STORAGE_KEYS.learned, 0);
+
+    if (!Array.isArray(tasks)) tasks = [];
+    if (!Number.isFinite(learnedMinutes) || learnedMinutes < 0) learnedMinutes = 0;
+
+    function isValidSchedule(value) {
+      return Array.isArray(value) &&
+        value.length > 0 &&
+        value.length <= 20 &&
+        value.every((row) =>
+          Array.isArray(row) &&
+          row.length === 6 &&
+          row.every((cell) => typeof cell === "string" && cell.length <= 100)
+        );
+    }
+
+    if (!isValidSchedule(schedule)) schedule = DEFAULT_SCHEDULE;
+
+    function updateClock() {
+      const now = new Date();
+      $("liveClock").textContent = now.toLocaleTimeString("de-DE", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      $("liveDate").textContent = now.toLocaleDateString("de-DE", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    let clockInterval = null;
+
+    function startClock() {
+      if (clockInterval !== null || document.hidden) return;
+      updateClock();
+      clockInterval = window.setInterval(updateClock, 1000);
+    }
+
+    function stopClock() {
+      if (clockInterval !== null) {
+        window.clearInterval(clockInterval);
+        clockInterval = null;
+      }
+    }
+
+    function displayProfile() {
+      if (!profile || typeof profile.name !== "string" || !profile.name.trim()) {
+        $("setupPanel").classList.remove("hidden");
+        $("welcomePanel").classList.add("hidden");
+        $("nameInput").value = "";
+        $("welcomeOverlay").classList.remove("hidden");
+        return;
+      }
+
+      $("setupPanel").classList.add("hidden");
+      $("welcomePanel").classList.remove("hidden");
+      $("welcomeTitle").textContent = `Willkommen zurück, ${profile.name}!`;
+      $("welcomeAvatar").src = profile.photo || DEFAULT_AVATAR;
+      $("headerAvatar").src = profile.photo || DEFAULT_AVATAR;
+      $("headerName").textContent = profile.name;
+      $("welcomeOverlay").classList.remove("hidden");
+    }
+
+    function resizeImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) {
+          resolve("");
+          return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+          reject(new Error("Bitte wähle eine Bilddatei aus."));
+          return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onerror = () => reject(new Error("Das Bild konnte nicht gelesen werden."));
+
+        reader.onload = () => {
+          const image = new Image();
+
+          image.onerror = () => reject(new Error("Das Bild konnte nicht geöffnet werden."));
+
+          image.onload = () => {
+            const maxSide = 320;
+            const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+
+            const context = canvas.getContext("2d");
+            if (!context) {
+              reject(new Error("Das Bild konnte nicht verarbeitet werden."));
+              return;
+            }
+
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+          };
+
+          image.src = String(reader.result);
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $("profileForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = $("nameInput").value.trim();
+      if (!name) {
+        $("nameInput").focus();
+        return;
+      }
+
+      try {
+        const selectedPhoto = await resizeImage($("photoInput").files[0]);
+        const newProfile = {
+          name,
+          photo: selectedPhoto || (profile && profile.photo) || ""
+        };
+
+        if (saveValue(STORAGE_KEYS.profile, newProfile)) {
+          profile = newProfile;
+          $("photoInput").value = "";
+          displayProfile();
+        }
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    $("enterButton").addEventListener("click", () => {
+      $("welcomeOverlay").classList.add("hidden");
+    });
+
+    $("openProfile").addEventListener("click", displayProfile);
+
+    $("editProfile").addEventListener("click", () => {
+      $("welcomePanel").classList.add("hidden");
+      $("setupPanel").classList.remove("hidden");
+      $("nameInput").value = profile ? profile.name : "";
+      $("welcomeOverlay").classList.remove("hidden");
+    });
+
+    function renderSchedule() {
+      const body = $("scheduleBody");
+      body.replaceChildren();
+
+      schedule.forEach((row, rowIndex) => {
+        const tr = document.createElement("tr");
+
+        row.forEach((value, columnIndex) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+
+          if (columnIndex > 0) {
+            td.contentEditable = "true";
+            td.setAttribute("role", "textbox");
+            td.setAttribute("aria-label", `${row[0]} Stunde, Fach ${columnIndex}`);
+
+            td.addEventListener("input", () => {
+              const cleanText = td.textContent.slice(0, 100);
+              if (td.textContent !== cleanText) td.textContent = cleanText;
+              schedule[rowIndex][columnIndex] = cleanText;
+              saveValue(STORAGE_KEYS.schedule, schedule);
+              updateNextLesson();
+            });
+          }
+
+          tr.appendChild(td);
+        });
+
+        body.appendChild(tr);
+      });
+
+      updateNextLesson();
+    }
+
+    function renderTasks() {
+      const list = $("taskList");
+      list.replaceChildren();
+
+      if (tasks.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "Noch keine Hausaufgaben. Zeit für einen entspannten Start! 🎉";
+        list.appendChild(empty);
+        updateStats();
+        return;
+      }
+
+      tasks.sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)));
+
+      tasks.forEach((task) => {
+        if (!task || typeof task.text !== "string") return;
+
+        const li = document.createElement("li");
+        const dueDate = typeof task.due === "string" ? task.due : "";
+        const isOverdue = dueDate &&
+          !task.done &&
+          /^\d{4}-\d{2}-\d{2}$/.test(dueDate) &&
+          new Date(`${dueDate}T23:59:59`) < new Date();
+
+        li.className = `task${task.done ? " done" : ""}${isOverdue ? " overdue" : ""}`;
+
+        const text = document.createElement("div");
+        text.className = "task-name";
+
+        const subject = document.createElement("span");
+        subject.className = "task-subject";
+        subject.textContent = task.subject || "Allgemein";
+        subject.style.color = /^#[0-9a-f]{6}$/i.test(task.color || "") ? task.color : "#6256d9";
+
+        const description = document.createElement("span");
+        description.textContent = task.text;
+
+        text.append(subject, description);
+
+        if (dueDate) {
+          const due = document.createElement("div");
+          due.className = "subtitle";
+          due.textContent = `Abgabe: ${dueDate}`;
+          text.appendChild(due);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const doneButton = document.createElement("button");
+        doneButton.className = "button success";
+        doneButton.type = "button";
+        doneButton.textContent = task.done ? "↩ Zurück" : "✓ Fertig";
+        doneButton.setAttribute("aria-label", task.done ? "Aufgabe wieder öffnen" : "Aufgabe als erledigt markieren");
+        doneButton.addEventListener("click", () => {
+          task.done = !task.done;
+          saveValue(STORAGE_KEYS.tasks, tasks);
+          renderTasks();
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "button danger";
+        deleteButton.type = "button";
+        deleteButton.textContent = "Löschen";
+        deleteButton.setAttribute("aria-label", "Aufgabe löschen");
+        deleteButton.addEventListener("click", () => {
+          tasks = tasks.filter((item) => item !== task);
+          saveValue(STORAGE_KEYS.tasks, tasks);
+          renderTasks();
+        });
+
+        actions.append(doneButton, deleteButton);
+        li.append(text, actions);
+        list.appendChild(li);
+      });
+
+      updateStats();
+    }
+
+    $("taskForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const taskText = $("taskInput").value.trim();
+      if (!taskText) {
+        $("taskInput").focus();
+        return;
+      }
+
+      tasks.push({
+        subject: $("subjectInput").value.trim() || "Allgemein",
+        text: taskText,
+        due: $("dueInput").value,
+        color: $("subjectColor").value,
+        done: false
+      });
+
+      if (!saveValue(STORAGE_KEYS.tasks, tasks)) {
+        tasks.pop();
+        return;
+      }
+
+      $("taskForm").reset();
+      $("taskInput").focus();
+      renderTasks();
+    });
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach((page) => {
+        page.classList.toggle("active", page.id === pageId);
+      });
+
+      document.querySelectorAll(".nav button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.page === pageId);
+      });
+
+      $("backButton").hidden = pageId === "tasks";
+    }
+
+    document.querySelectorAll(".nav button").forEach((button) => {
+      button.addEventListener("click", () => showPage(button.dataset.page));
+    });
+
+    $("backButton").addEventListener("click", () => showPage("tasks"));
+
+    $("exportSchedule").addEventListener("click", () => {
+      const fileData = {
+        app: "Schul-Helfer 1C",
+        version: 1,
+        schedule
+      };
+
+      const blob = new Blob([JSON.stringify(fileData, null, 2)], {
+        type: "application/json"
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "stundenplan-schul-helfer.json";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    $("importButton").addEventListener("click", () => $("importFile").click());
+
+    $("importFile").addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        if (file.size > 200000) {
+          throw new Error("Die Datei ist zu groß und wurde nicht geöffnet.");
+        }
+
+        const data = JSON.parse(await file.text());
+        const importedSchedule = Array.isArray(data) ? data : data.schedule;
+
+        if (!isValidSchedule(importedSchedule)) {
+          throw new Error("Das ist keine gültige Stundenplan-Datei.");
+        }
+
+        if (!confirm("Soll der aktuelle Stundenplan durch den aus der Datei ersetzt werden?")) {
+          return;
+        }
+
+        if (saveValue(STORAGE_KEYS.schedule, importedSchedule)) {
+          schedule = importedSchedule;
+          renderSchedule();
+          alert("Der Stundenplan wurde übernommen! ✅");
+        }
+      } catch (error) {
+        alert(error.message || "Die Datei konnte nicht gelesen werden.");
+      } finally {
+        event.target.value = "";
+      }
+    });
+
+    function printPage(pageId, bodyClass) {
+      showPage(pageId);
+      document.body.classList.add(bodyClass);
+      window.setTimeout(() => {
+        window.print();
+        window.setTimeout(() => document.body.classList.remove(bodyClass), 500);
+      }, 50);
+    }
+
+    $("printSchedule").addEventListener("click", () => printPage("schedule", "print-schedule"));
+    $("printTasks").addEventListener("click", () => printPage("tasks", "print-tasks"));
+
+    function updateNextLesson() {
+      const now = new Date();
+      const weekday = now.getDay() - 1;
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      if (weekday < 0 || weekday > 4) {
+        $("nextLesson").textContent = "Heute ist keine Schule. Gönn dir eine schöne Pause!";
+        return;
+      }
+
+      // Beispielzeiten – bei Bedarf an den eigenen Stundenplan anpassen.
+      const lessonTimes = [
+        ["08:00", "08:45"],
+        ["08:55", "09:40"],
+        ["10:00", "10:45"]
+      ];
+
+      for (let index = 0; index < lessonTimes.length && index < schedule.length; index++) {
+        const [startTime, endTime] = lessonTimes[index];
+        const toMinutes = (time) => {
+          const [hours, minutes] = time.split(":").map(Number);
+          return hours * 60 + minutes;
+        };
+
+        const start = toMinutes(startTime);
+        const end = toMinutes(endTime);
+        const subject = schedule[index][weekday + 1] || "Unterricht";
+
+        if (currentMinutes >= start && currentMinutes < end) {
+          $("nextLesson").textContent = `Jetzt: ${subject} · bis ${endTime} Uhr`;
+          return;
+        }
+
+        if (currentMinutes < start) {
+          $("nextLesson").textContent = `Als Nächstes: ${subject} · ab ${startTime} Uhr`;
+          return;
+        }
+      }
+
+      $("nextLesson").textContent = "Die Beispiel-Stunden für heute sind vorbei.";
+    }
+
+    function updateStats() {
+      const completed = tasks.filter((task) => task && task.done).length;
+      $("openCount").textContent = String(tasks.length - completed);
+      $("doneCount").textContent = String(completed);
+      $("learnedMinutes").textContent = String(learnedMinutes);
+    }
+
+    async function updateStorageInfo() {
+      const output = $("storageInfo");
+
+      try {
+        if (!navigator.storage || typeof navigator.storage.estimate !== "function") {
+          output.textContent = "Nicht verfügbar";
+          output.title = "Dieser Browser stellt keine Speicher-Schätzung bereit.";
+          return;
+        }
+
+        const estimate = await navigator.storage.estimate();
+
+        if (!Number.isFinite(estimate.usage) || !Number.isFinite(estimate.quota)) {
+          output.textContent = "Nicht verfügbar";
+          return;
+        }
+
+        output.textContent = `${formatBytes(estimate.usage)} / ${formatBytes(estimate.quota)}`;
+        output.title = "Ungefähre Nutzung und Browser-Limit; nicht der freie Speicher des Computers.";
+      } catch {
+        output.textContent = "Nicht verfügbar";
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (!Number.isFinite(bytes)) return "unbekannt";
+      if (bytes < 1024) return `${Math.round(bytes)} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    let pomodoroDuration = 25 * 60;
+    let pomodoroRemaining = pomodoroDuration;
+    let pomodoroInterval = null;
+    let pomodoroRunning = false;
+    let isLearning = true;
+
+    function updatePomodoroDisplay() {
+      const minutes = Math.floor(pomodoroRemaining / 60);
+      const seconds = pomodoroRemaining % 60;
+
+      $("pomodoroDisplay").textContent =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+      const percentage = pomodoroDuration > 0
+        ? (pomodoroRemaining / pomodoroDuration) * 100
+        : 0;
+
+      $("pomodoroProgress").style.width = `${percentage}%`;
+    }
+
+    function pausePomodoro() {
+      if (!pomodoroRunning) return;
+      window.clearInterval(pomodoroInterval);
+      pomodoroInterval = null;
+      pomodoroRunning = false;
+      $("pomodoroButton").textContent = "Weiter";
+    }
+
+    function startPomodoro() {
+      if (pomodoroRunning) {
+        pausePomodoro();
+        return;
+      }
+
+      pomodoroRunning = true;
+      $("pomodoroButton").textContent = "Pause";
+
+      pomodoroInterval = window.setInterval(() => {
+        pomodoroRemaining = Math.max(0, pomodoroRemaining - 1);
+        updatePomodoroDisplay();
+
+        if (pomodoroRemaining === 0) {
+          window.clearInterval(pomodoroInterval);
+          pomodoroInterval = null;
+          pomodoroRunning = false;
+
+          if (isLearning) {
+            learnedMinutes += 25;
+            saveValue(STORAGE_KEYS.learned, learnedMinutes);
+          }
+
+          isLearning = !isLearning;
+          pomodoroDuration = (isLearning ? 25 : 5) * 60;
+          pomodoroRemaining = pomodoroDuration;
+          $("modeText").textContent = isLearning ? "Lernphase" : "5 Minuten Pause";
+          $("pomodoroButton").textContent = "Start";
+
+          updatePomodoroDisplay();
+          updateStats();
+          playNotificationSound();
+          alert(isLearning ? "Die Pause ist vorbei – weiter geht’s!" : "Geschafft! Jetzt 5 Minuten Pause.");
+        }
+      }, 1000);
+    }
+
+    $("pomodoroButton").addEventListener("click", startPomodoro);
+
+    $("pomodoroReset").addEventListener("click", () => {
+      window.clearInterval(pomodoroInterval);
+      pomodoroInterval = null;
+      pomodoroRunning = false;
+      isLearning = true;
+      pomodoroDuration = 25 * 60;
+      pomodoroRemaining = pomodoroDuration;
+      $("modeText").textContent = "Lernphase";
+      $("pomodoroButton").textContent = "Start";
+      updatePomodoroDisplay();
+    });
+
+    let stopwatchSeconds = 0;
+    let stopwatchInterval = null;
+    let stopwatchRunning = false;
+
+    function updateStopwatchDisplay() {
+      const minutes = Math.floor(stopwatchSeconds / 60);
+      const seconds = stopwatchSeconds % 60;
+      $("stopwatchDisplay").textContent =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function pauseStopwatch() {
+      if (!stopwatchRunning) return;
+      window.clearInterval(stopwatchInterval);
+      stopwatchInterval = null;
+      stopwatchRunning = false;
+      $("stopwatchButton").textContent = "Weiter";
+    }
+
+    $("stopwatchButton").addEventListener("click", () => {
+      if (stopwatchRunning) {
+        pauseStopwatch();
+        return;
+      }
+
+      stopwatchRunning = true;
+      $("stopwatchButton").textContent = "Pause";
+      stopwatchInterval = window.setInterval(() => {
+        stopwatchSeconds += 1;
+        updateStopwatchDisplay();
+      }, 1000);
+    });
+
+    $("stopwatchReset").addEventListener("click", () => {
+      window.clearInterval(stopwatchInterval);
+      stopwatchInterval = null;
+      stopwatchRunning = false;
+      stopwatchSeconds = 0;
+      $("stopwatchButton").textContent = "Start";
+      updateStopwatchDisplay();
+    });
+
+    function playNotificationSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        const context = new AudioContextClass();
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+
+        oscillator.frequency.value = 700;
+        gain.gain.setValueAtTime(0.05, context.currentTime);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start();
+
+        window.setTimeout(() => {
+          oscillator.stop();
+          context.close();
+        }, 300);
+      } catch {
+        // Ton ist optional; die App funktioniert auch ohne Audio.
+      }
+    }
+
+    const motivationMessages = [
+      "Du schaffst das – Schritt für Schritt!",
+      "Ein kleiner Schritt ist auch Fortschritt.",
+      "Heute gelernt, morgen stolz auf dich.",
+      "Mach zuerst die kleinste Aufgabe!",
+      "Du musst nicht perfekt sein. Fang einfach an."
+    ];
+
+    $("newMotivation").addEventListener("click", () => {
+      const index = Math.floor(Math.random() * motivationMessages.length);
+      $("motivationText").textContent = motivationMessages[index];
+    });
+
+    $("themeButton").addEventListener("click", () => {
+      const dark = document.body.classList.toggle("dark");
+      $("themeButton").textContent = dark ? "☀️ Hellmodus" : "🌙 Dunkelmodus";
+      saveValue(STORAGE_KEYS.theme, dark ? "dark" : "light");
+    });
+
+    if (loadValue(STORAGE_KEYS.theme, "light") === "dark") {
+      document.body.classList.add("dark");
+      $("themeButton").textContent = "☀️ Hellmodus";
+    }
+
+    function pauseActiveTimers() {
+      pausePomodoro();
+      pauseStopwatch();
+      stopClock();
+    }
+
+    function resumeVisiblePage() {
+      if (document.hidden) return;
+      startClock();
+      updateStorageInfo();
+      updateNextLesson();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        pauseActiveTimers();
+      } else {
+        resumeVisiblePage();
+      }
+    });
+
+    window.addEventListener("blur", pauseActiveTimers);
+    window.addEventListener("focus", resumeVisiblePage);
+
+    renderSchedule();
+    renderTasks();
+    updateStats();
+    updateClock();
+    startClock();
+    updateStorageInfo();
+    displayProfile();
+
+    window.setInterval(updateNextLesson, 30000);
+  </script>
+</body>
+</html>
